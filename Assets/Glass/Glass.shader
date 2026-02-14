@@ -1,4 +1,4 @@
-﻿Shader "Nihit/Glass"
+﻿Shader "Anexas/Glass"
 {
     Properties
     {
@@ -443,4 +443,4 @@
             ENDHLSL
         }
     }
-} // Copyright Nihit Saxena 2025
+} // Copyright Anexas 2026
