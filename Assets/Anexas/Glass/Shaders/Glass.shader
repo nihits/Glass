@@ -1,4 +1,4 @@
-﻿Shader "Anexas/Glass"
+﻿Shader "Anexas/URP/Glass"
 {
     Properties
     {

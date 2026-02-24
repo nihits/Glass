@@ -18,7 +18,7 @@ Shader to show glass effect.
     *   Navigate to "My Assets," find "Glass" and click "Download" then "Import."
 
 2.  **Basic Usage:**
-    *   Use Anexas/Glass as shader for your glass material.
+    *   Use Anexas/URP/Glass as shader for your glass material.
 
 ## Advanced Usage / Customization
     *   Modify Shader properties in the material.
