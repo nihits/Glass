@@ -1,0 +1,46 @@
+# Glass
+**Version:** 1.0.0
+**Unity Compatibility:** Unity 2021.3 LTS or higher
+
+## Overview
+
+Shader to show glass effect.
+
+## Features
+
+* Shows Glass Effect. 
+
+## Getting Started
+
+1.  **Importing the Package:**
+    *   Open your Unity project.
+    *   Go to `Window > Package Manager`.
+    *   Navigate to "My Assets," find "Glass" and click "Download" then "Import."
+
+2.  **Basic Usage:**
+    *   Use Anexas/Glass as shader for your glass material.
+
+## Advanced Usage / Customization
+    *   Modify Shader properties in the material.
+
+## Requirements
+
+*   Unity 2021.3+
+*   Works with Universal Render Pipeline.
+
+## Support
+
+For any questions, issues, or feature requests, documentation update, please contact at nihits@yahoo.com.
+
+## Release Notes
+
+### Version 1.0.0 - Feb 24, 2026
+*   Initial release.
+
+## Legal / Licensing
+
+See Unity Asset Store End User License Agreement (EULA)
+
+---
+
+**Thank you for choosing Glass. We hope it enhances your Unity projects.**
