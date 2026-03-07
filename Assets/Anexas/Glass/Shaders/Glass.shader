@@ -3,7 +3,7 @@
     Properties
     {
         _IOR("IOR", Range(1, 5)) = 1.5
-        _ChromaticAberration("ChromaticAberration", Range(0, 0.2)) = 0
+        _ChromaticAberration("ChromaticAberration", Range(0, 1)) = 0
         _TintColor("TintColor", Color) = (0, 1, 0.8, 0)
         _TintTexture("TintTexture", 2D) = "white" {}
         _TintTextureDistortion("TintTextureDistortion", Range(0, 1)) = 0
@@ -340,7 +340,7 @@
                 half3 sceenPos2 = half3(refractUV2, 0) + noiseDistortion;
                 half3 sceneColor2 = SampleSceneColor(sceenPos2.xy);
 
-                half3 sceneColor = half3(sceneColor0.r, sceneColor1.g, sceneColor1.b);
+                half3 sceneColor = half3(sceneColor0.r, sceneColor1.g, sceneColor2.b);
 
                 half3 tintedTexSceneColor = tintedTexColor.xyz * sceneColor;
 
