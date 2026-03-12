@@ -231,7 +231,6 @@
                 half2 f = frac(uv);
 
                 f = f * f * (3.0 - 2.0 * f);
-                uv = abs(frac(uv) - 0.5);
 
                 half2 c0 = i + float2(0.0, 0.0);
                 half2 c1 = i + float2(1.0, 0.0);
