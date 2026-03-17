@@ -228,12 +228,7 @@
 
 void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 {
-    float angle = dot(i, float2(12.9898, 78.233));
-#if defined(SHADER_API_MOBILE) && (defined(SHADER_API_GLES3) || defined(SHADER_API_VULKAN) || defined(SHADER_API_WEBGPU))
-    // 'sin()' has bad precision on Mali GPUs for inputs > 10000
-    angle = fmod(angle, TWO_PI); // Avoid large inputs to sin()
-#endif
-    o = frac(sqrt(angle)*43758.5453);
+    o = frac(sqrt(dot(i, float2(12.9898, 78.233)))*43758.5453); // sin
 }
             
             inline half ValueNoise(float2 uv)
@@ -411,44 +406,108 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 UNITY_SETUP_INSTANCE_ID(input);
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
-                SurfaceDescriptionInputs surfaceDescriptionInputs = BuildSurfaceDescriptionInputs(input);
-                SurfaceDescription surfaceDescription = SurfaceDescriptionFunction(surfaceDescriptionInputs);
+                SurfaceDescriptionInputs IN = BuildSurfaceDescriptionInputs(input);
 
-                bool isTransparent = false;
-                half alpha = half(1.0);
+                SurfaceDescription surface = (SurfaceDescription)0;
+                UnityTexture2D unityTexture2D = UnityBuildTexture2DStruct(_TintTexture);
 
-                InputData inputData;
-                InitializeInputData(input, surfaceDescription, inputData);
+                half3x3 tbnMatrix = half3x3(IN.WorldSpaceTangent, IN.WorldSpaceBiTangent, IN.WorldSpaceNormal);
+                half tiledNoise = 0.0;
 
-                half3 specular = 0;
-                half metallic = surfaceDescription.Metallic;
+                half freq = pow(2.0, half(0));
+                half amp = pow(0.5, half(3-0));
 
-                half3 normalTS = half3(0, 0, 0);
+                float2 uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
 
-#if defined(_NORMALMAP) && defined(_NORMAL_DROPOFF_TS)
-                normalTS = surfaceDescription.NormalTS;
-#endif
+                half2 i = floor(uv);
+                half2 f = frac(uv);
 
-                SurfaceData surface;
-                surface.albedo              = surfaceDescription.BaseColor;
-                surface.metallic            = saturate(metallic);
-                surface.specular            = specular;
-                surface.smoothness          = saturate(surfaceDescription.Smoothness),
-                surface.occlusion           = surfaceDescription.Occlusion,
-                surface.emission            = surfaceDescription.Emission,
-                surface.alpha               = saturate(alpha);
-                surface.normalTS            = normalTS;
-                surface.clearCoatMask       = 0;
-                surface.clearCoatSmoothness = 1;
+                f = f * f * (3.0 - 2.0 * f);
 
-                surface.albedo = AlphaModulate(surface.albedo, surface.alpha);
+                half2 c0 = i + float2(0.0, 0.0);
+                half2 c1 = i + float2(1.0, 0.0);
+                half2 c2 = i + float2(0.0, 1.0);
+                half2 c3 = i + float2(1.0, 1.0);
 
-                half4 color = UniversalFragmentPBR(inputData, surface);
-                color.rgb = MixFog(color.rgb, inputData.fogCoord);
+                half r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
+                half r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
+                half r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
+                half r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
 
-                color.a = OutputAlpha(color.a, isTransparent);
+                half bottomOfGrid = lerp(r0, r1, f.x);
+                half topOfGrid = lerp(r2, r3, f.x);
+                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
 
-                return color;
+                
+                /*
+                freq = pow(2.0, half(1));
+                amp = pow(0.5, half(3-1));
+
+                uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
+
+                i = floor(uv);
+                f = frac(uv);
+
+                f = f * f * (3.0 - 2.0 * f);
+
+                c0 = i + float2(0.0, 0.0);
+                c1 = i + float2(1.0, 0.0);
+                c2 = i + float2(0.0, 1.0);
+                c3 = i + float2(1.0, 1.0);
+
+                r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
+                r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
+                r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
+                r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
+
+                bottomOfGrid = lerp(r0, r1, f.x);
+                topOfGrid = lerp(r2, r3, f.x);
+                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
+
+                freq = pow(2.0, half(2));
+                amp = pow(0.5, half(3-2));
+
+                uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
+
+                i = floor(uv);
+                f = frac(uv);
+
+                f = f * f * (3.0 - 2.0 * f);
+
+                c0 = i + float2(0.0, 0.0);
+                c1 = i + float2(1.0, 0.0);
+                c2 = i + float2(0.0, 1.0);
+                c3 = i + float2(1.0, 1.0);
+
+                r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
+                r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
+                r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
+                r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
+
+                bottomOfGrid = lerp(r0, r1, f.x);
+                topOfGrid = lerp(r2, r3, f.x);
+                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
+                */
+                half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
+
+                half3 noiseTintTextureDistortion = noiseDistortion * _TintTextureDistortion.xxx;
+                half2 distortedUV = IN.uv0.xy + noiseTintTextureDistortion.xy;
+
+                UnityTexture2D unityTexture2DNormal = UnityBuildTexture2DStructNoScale(_NormalMap);
+                half4 texNormal = SAMPLE_TEXTURE2D(unityTexture2DNormal.tex, unityTexture2DNormal.samplerstate, unityTexture2D.GetTransformedUV(distortedUV));
+                texNormal.xyz = UnpackNormal(texNormal);
+                half3 texNormalStrength = half3(texNormal.xy * _NormalStrength, lerp(1, texNormal.z, saturate(_NormalStrength)));;
+
+                surface.NormalTS = noiseDistortion + texNormalStrength;
+
+                if (isnan(surface.NormalTS.x))
+                {
+                    return float4(0,1,0,1);
+                }
+                else
+                {
+                    return float4(0,0,0,1);
+                }
             }
 
             ENDHLSL
