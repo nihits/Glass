@@ -435,6 +435,11 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 half topOfGrid = lerp(r2, r3, f.x);
                 half tiledNoise = lerp(bottomOfGrid, topOfGrid, f.y);
 
+                if (isnan(tiledNoise))
+                {
+                    return float4(1,0,1,1);
+                }
+
                 half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
 
                 if (isnan(noiseDistortion.x))
