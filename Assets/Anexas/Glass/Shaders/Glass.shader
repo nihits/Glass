@@ -429,65 +429,15 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 half2 c2 = i + float2(0.0, 1.0);
                 half2 c3 = i + float2(1.0, 1.0);
 
-                half r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
-                half r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
-                half r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
-                half r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
+                half r0 = frac(sqrt(dot(c0, float2(1, 6))));
+                half r1 = frac(sqrt(dot(c1, float2(1, 6))));
+                half r2 = frac(sqrt(dot(c2, float2(1, 6))));
+                half r3 = frac(sqrt(dot(c3, float2(1, 6))));
 
                 half bottomOfGrid = lerp(r0, r1, f.x);
                 half topOfGrid = lerp(r2, r3, f.x);
                 tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
 
-                
-                /*
-                freq = pow(2.0, half(1));
-                amp = pow(0.5, half(3-1));
-
-                uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
-
-                i = floor(uv);
-                f = frac(uv);
-
-                f = f * f * (3.0 - 2.0 * f);
-
-                c0 = i + float2(0.0, 0.0);
-                c1 = i + float2(1.0, 0.0);
-                c2 = i + float2(0.0, 1.0);
-                c3 = i + float2(1.0, 1.0);
-
-                r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
-                r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
-                r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
-                r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
-
-                bottomOfGrid = lerp(r0, r1, f.x);
-                topOfGrid = lerp(r2, r3, f.x);
-                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
-
-                freq = pow(2.0, half(2));
-                amp = pow(0.5, half(3-2));
-
-                uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
-
-                i = floor(uv);
-                f = frac(uv);
-
-                f = f * f * (3.0 - 2.0 * f);
-
-                c0 = i + float2(0.0, 0.0);
-                c1 = i + float2(1.0, 0.0);
-                c2 = i + float2(0.0, 1.0);
-                c3 = i + float2(1.0, 1.0);
-
-                r0 = frac(sqrt(dot(c0, float2(12.9898, 78.233)))*43758.5453);
-                r1 = frac(sqrt(dot(c1, float2(12.9898, 78.233)))*43758.5453);
-                r2 = frac(sqrt(dot(c2, float2(12.9898, 78.233)))*43758.5453);
-                r3 = frac(sqrt(dot(c3, float2(12.9898, 78.233)))*43758.5453);
-
-                bottomOfGrid = lerp(r0, r1, f.x);
-                topOfGrid = lerp(r2, r3, f.x);
-                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
-                */
                 half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
 
                 half3 noiseTintTextureDistortion = noiseDistortion * _TintTextureDistortion.xxx;
