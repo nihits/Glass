@@ -412,7 +412,6 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 UnityTexture2D unityTexture2D = UnityBuildTexture2DStruct(_TintTexture);
 
                 half3x3 tbnMatrix = half3x3(IN.WorldSpaceTangent, IN.WorldSpaceBiTangent, IN.WorldSpaceNormal);
-                half tiledNoise = 0.0;
 
                 half freq = pow(2.0, half(0));
                 half amp = pow(0.5, half(3-0));
@@ -421,8 +420,6 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 
                 half2 i = floor(uv);
                 half2 f = frac(uv);
-
-                f = f * f * (3.0 - 2.0 * f);
 
                 half2 c0 = i + float2(0.0, 0.0);
                 half2 c1 = i + float2(1.0, 0.0);
@@ -436,7 +433,7 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 
                 half bottomOfGrid = lerp(r0, r1, f.x);
                 half topOfGrid = lerp(r2, r3, f.x);
-                tiledNoise += lerp(bottomOfGrid, topOfGrid, f.y)*amp;
+                half tiledNoise = lerp(bottomOfGrid, topOfGrid, f.y);
 
                 half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
 
