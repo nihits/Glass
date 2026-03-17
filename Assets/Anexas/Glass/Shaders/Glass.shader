@@ -440,7 +440,25 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                     return float4(1,0,1,1);
                 }
 
-                half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
+                half3 worldDerivativeX = ddx(IN.WorldSpacePosition);
+                half3 worldDerivativeY = ddy(IN.WorldSpacePosition);
+
+                half3 crossX = cross(tbnMatrix[2].xyz, worldDerivativeX);
+                half3 crossY = cross(worldDerivativeY, tbnMatrix[2].xyz);
+
+                half d = dot(worldDerivativeX, crossY);
+                half sgn = d < 0.0 ? (-1.0f) : 1.0f;
+                half surface1 = sgn / max(0.000000000000001192093f, abs(d));
+
+                half dHdx = ddx(tiledNoise);
+                half dHdy = ddy(tiledNoise);
+
+                half3 surfGrad = surface1 * (dHdx*crossY + dHdy*crossX);
+
+                half3 noiseDistortion = SafeNormalize(tbnMatrix[2].xyz - (surfGrad * _DistortionStrength/5000.0));
+                noiseDistortion = TransformWorldToTangent(noiseDistortion, tbnMatrix);
+
+                //half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
 
                 if (isnan(noiseDistortion.x))
                 {
