@@ -437,17 +437,7 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 
                 half3 noiseDistortion = NormalFromHeight(tiledNoise, _DistortionStrength/5000.0, IN.WorldSpacePosition, tbnMatrix);
 
-                half3 noiseTintTextureDistortion = noiseDistortion * _TintTextureDistortion.xxx;
-                half2 distortedUV = IN.uv0.xy + noiseTintTextureDistortion.xy;
-
-                UnityTexture2D unityTexture2DNormal = UnityBuildTexture2DStructNoScale(_NormalMap);
-                half4 texNormal = SAMPLE_TEXTURE2D(unityTexture2DNormal.tex, unityTexture2DNormal.samplerstate, unityTexture2D.GetTransformedUV(distortedUV));
-                texNormal.xyz = UnpackNormal(texNormal);
-                half3 texNormalStrength = half3(texNormal.xy * _NormalStrength, lerp(1, texNormal.z, saturate(_NormalStrength)));;
-
-                surface.NormalTS = noiseDistortion + texNormalStrength;
-
-                if (isnan(surface.NormalTS.x))
+                if (isnan(noiseDistortion.x))
                 {
                     return float4(0,1,0,1);
                 }
