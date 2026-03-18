@@ -64,7 +64,6 @@
 
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
             #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Texture.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Hashes.hlsl"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -290,8 +289,7 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 
                 half3 surfGrad = surface * (dHdx*crossY + dHdy*crossX);
 
-                half3 Out;
-                Out = SafeNormalize(TangentMatrix[2].xyz - (Strength * surfGrad));
+                half3 Out = SafeNormalize(TangentMatrix[2].xyz - (Strength * surfGrad));
                 Out = TransformWorldToTangent(Out, TangentMatrix);
 
                 return Out;
@@ -407,14 +405,10 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
 
                 SurfaceDescriptionInputs IN = BuildSurfaceDescriptionInputs(input);
-
-                SurfaceDescription surface = (SurfaceDescription)0;
-                UnityTexture2D unityTexture2D = UnityBuildTexture2DStruct(_TintTexture);
-
+                
                 half3x3 tbnMatrix = half3x3(IN.WorldSpaceTangent, IN.WorldSpaceBiTangent, IN.WorldSpaceNormal);
 
                 half freq = pow(2.0, half(0));
-                half amp = pow(0.5, half(3-0));
 
                 float2 uv = half2(IN.uv0.x*_DistortionTiling/freq, IN.uv0.y*_DistortionTiling/freq);
 
@@ -426,10 +420,24 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
                 half2 c2 = i + float2(0.0, 1.0);
                 half2 c3 = i + float2(1.0, 1.0);
 
-                half r0 = frac(sqrt(dot(c0, float2(1, 6))));
-                half r1 = frac(sqrt(dot(c1, float2(1, 6))));
-                half r2 = frac(sqrt(dot(c2, float2(1, 6))));
-                half r3 = frac(sqrt(dot(c3, float2(1, 6))));
+
+                float2 f2 = float2(1, 6);
+
+                float dot0 = dot(c0, f2);
+                float sqrt0 = sqrt(dot0);
+                half r0 = frac(sqrt0);
+
+                float dot1 = dot(c1, f2);
+                float sqrt1 = sqrt(dot1);
+                half r1 = frac(sqrt1);
+
+                float dot2 = dot(c2, f2);
+                float sqrt2 = sqrt(dot2);
+                half r2 = frac(sqrt2);
+
+                float dot3 = dot(c3, f2);
+                float sqrt3 = sqrt(dot3);
+                half r3 = frac(sqrt3);
 
                 half bottomOfGrid = lerp(r0, r1, f.x);
                 half topOfGrid = lerp(r2, r3, f.x);
@@ -452,6 +460,18 @@ void Hash_LegacySQRT_2_1_float(float2 i, out float o)
 
                 half dHdx = ddx(tiledNoise);
                 half dHdy = ddy(tiledNoise);
+                
+                if (isnan(dHdy))
+                {
+                    return float4(1,0,0,1);
+                }
+
+
+                
+                if (isnan(dHdx))
+                {
+                    return float4(0,0,1,1);
+                }
 
                 half3 surfGrad = surface1 * (dHdx*crossY + dHdy*crossX);
 
