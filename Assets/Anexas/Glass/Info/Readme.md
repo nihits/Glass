@@ -34,7 +34,7 @@ For any questions, issues, or feature requests, documentation update, please con
 
 ## Release Notes
 
-### Version 1.0.0 - Mar 15, 2026
+### Version 1.0.0 - Mar 20, 2026
 *   Initial release.
 
 ## Legal / Licensing
