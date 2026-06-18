@@ -35,7 +35,7 @@ For any questions, issues, or feature requests, documentation update, please con
 ## Release Notes
 
 ### Version 1.0.5 - Jun 17, 2026
-*   Upgrade to Unity 6.4.12f1
+*   Upgrade to Unity 6.5.0f1
 ### Version 1.0.4 - Mar 10, 2026
 *   Upgrade to Unity 6.4.6f1
 ### Version 1.0.3 - Apr 26, 2026
