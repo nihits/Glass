@@ -1,5 +1,5 @@
 # Glass
-**Version:** 1.0.7
+**Version:** 1.0.8
 **Unity Compatibility:** Unity 2021.3 LTS or higher
 
 ## Overview
@@ -34,6 +34,8 @@ For any questions, issues, or feature requests, documentation update, please con
 
 ## Release Notes
 
+### Version 1.0.8 - Jul 30, 2026
+*   Upgrade to Unity 6.5.6f1
 ### Version 1.0.7 - Jul 13, 2026
 *   Upgrade to Unity 6.5.3f1
 ### Version 1.0.6 - Jun 26, 2026
