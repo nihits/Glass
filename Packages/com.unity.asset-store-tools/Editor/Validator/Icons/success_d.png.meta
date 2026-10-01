@@ -3,10 +3,10 @@ guid: 3dc139a2b2a28a54a8f39e266fc0af9c
 AssetOrigin:
   serializedVersion: 1
   productId: 115
-  packageName: Asset Store Publishing Tools
-  packageVersion: 12.0.5
+  packageName: Asset Store | Publishing Tools
+  packageVersion: 12.0.6
   assetPath: Packages/com.unity.asset-store-tools/Editor/Validator/Icons/success_d.png
-  uploadId: 930154
+  uploadId: 1006118
 TextureImporter:
   internalIDToNameTable:
   - first:

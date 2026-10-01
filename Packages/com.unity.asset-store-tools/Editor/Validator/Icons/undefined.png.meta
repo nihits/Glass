@@ -3,10 +3,10 @@ guid: 4a4eef842709db34cbb71baf22384730
 AssetOrigin:
   serializedVersion: 1
   productId: 115
-  packageName: Asset Store Publishing Tools
-  packageVersion: 12.0.5
+  packageName: Asset Store | Publishing Tools
+  packageVersion: 12.0.6
   assetPath: Packages/com.unity.asset-store-tools/Editor/Validator/Icons/undefined.png
-  uploadId: 930154
+  uploadId: 1006118
 TextureImporter:
   internalIDToNameTable:
   - first:

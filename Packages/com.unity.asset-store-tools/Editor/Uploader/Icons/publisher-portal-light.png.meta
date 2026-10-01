@@ -3,10 +3,10 @@ guid: 8e0749dce5b14cc46b73b0303375c162
 AssetOrigin:
   serializedVersion: 1
   productId: 115
-  packageName: Asset Store Publishing Tools
-  packageVersion: 12.0.5
+  packageName: Asset Store | Publishing Tools
+  packageVersion: 12.0.6
   assetPath: Packages/com.unity.asset-store-tools/Editor/Uploader/Icons/publisher-portal-light.png
-  uploadId: 930154
+  uploadId: 1006118
 TextureImporter:
   internalIDToNameTable:
   - first:

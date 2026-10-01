@@ -3,10 +3,10 @@ guid: 7c0661b9a6385a3488c075711f368cf4
 AssetOrigin:
   serializedVersion: 1
   productId: 115
-  packageName: Asset Store Publishing Tools
-  packageVersion: 12.0.5
+  packageName: Asset Store | Publishing Tools
+  packageVersion: 12.0.6
   assetPath: Packages/com.unity.asset-store-tools/Editor/Uploader/Icons/account-light.png
-  uploadId: 930154
+  uploadId: 1006118
 TextureImporter:
   internalIDToNameTable:
   - first:

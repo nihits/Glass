@@ -3,10 +3,10 @@ guid: d27d359f48fa1a14e9e4f02196589805
 AssetOrigin:
   serializedVersion: 1
   productId: 115
-  packageName: Asset Store Publishing Tools
-  packageVersion: 12.0.5
+  packageName: Asset Store | Publishing Tools
+  packageVersion: 12.0.6
   assetPath: Packages/com.unity.asset-store-tools/Editor/Validator/Icons/warning_d.png
-  uploadId: 930154
+  uploadId: 1006118
 TextureImporter:
   internalIDToNameTable:
   - first:
